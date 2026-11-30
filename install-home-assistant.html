@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>First time? Set up Home Assistant (beginner guide) | Dashwise</title><link rel="stylesheet" href="styles.css"></head>
+<body><header><nav class="wrap"><a class="brand" href="index.html">Dashwise</a>
+<input type="checkbox" id="nav-toggle" class="nav-check">
+<label for="nav-toggle" class="nav-toggle" aria-label="Menu"><span></span></label>
+<ul><li><a href="index.html#gallery">Gallery</a></li><li><a href="index.html#styles">Pick a style</a></li><li><a href="index.html#install">Install</a></li><li><a href="index.html#services">Services</a></li><li><a href="index.html#plan">Build your plan</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="index.html#contact">Contact</a></li></ul></nav></header>
+<main class="wrap guide"><h1>First time? Set up Home Assistant (beginner guide)</h1>
+<p>You need Home Assistant running at home before a Dashwise dashboard can be installed. Pick ONE device:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Best for</th>
+<th>Difficulty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Home Assistant Green</strong> (official box)</td>
+<td>Most people. Plug in and go</td>
+<td>Easiest</td>
+</tr>
+<tr>
+<td><strong>Raspberry Pi 5</strong> (4 GB+, with case, power supply, and SSD or quality microSD)</td>
+<td>Tinkerers on a budget</td>
+<td>Easy</td>
+</tr>
+<tr>
+<td><strong>Mini PC</strong> (e.g. Intel N100 class)</td>
+<td>Bigger homes, lots of devices, future add-ons</td>
+<td>Medium</td>
+</tr>
+</tbody>
+</table>
+<h2>Option A: Home Assistant Green (about 15 minutes)</h2>
+<ol>
+<li>Plug the Green into your router with the included network cable.</li>
+<li>Plug in the power. Wait about 5 minutes for the first start.</li>
+<li>On a phone or computer on the same Wi-Fi, open <strong>http://homeassistant.local:8123</strong></li>
+<li>Follow the on-screen setup: create your account, set your home location, and let it find your devices.</li>
+</ol>
+<h2>Option B: Raspberry Pi 5 (about 30 minutes)</h2>
+<ol>
+<li>On a computer, install <strong>Raspberry Pi Imager</strong> (raspberrypi.com/software).</li>
+<li>Choose your Pi model, then <strong>Other specific-purpose OS &gt; Home assistants and home automation &gt; Home Assistant</strong>.</li>
+<li>Choose your SSD or microSD card and write it.</li>
+<li>Put the card/SSD in the Pi, connect it to your router with a network cable, then power it on.</li>
+<li>Wait about 5–10 minutes, then open <strong>http://homeassistant.local:8123</strong> and follow the setup.</li>
+</ol>
+<h2>Option C: Mini PC (about 45 minutes)</h2>
+<ol>
+<li>Download the <strong>Generic x86-64</strong> Home Assistant OS image from the official install page.</li>
+<li>Flash it to the mini PC's drive (the official page walks through this with a USB stick and Balena Etcher).</li>
+<li>Connect the mini PC to your router, power it on, and open <strong>http://homeassistant.local:8123</strong>.</li>
+</ol>
+<h2>If <code>homeassistant.local</code> doesn't open</h2>
+<ul>
+<li>Wait a few more minutes; the first start is slow.</li>
+<li>Try <strong>http://homeassistant:8123</strong>, or find the device's IP address in your router app and open <strong>http://&lt;that IP&gt;:8123</strong>.</li>
+</ul>
+<h2>Next step</h2>
+<p>Once you can log in, you're ready for your Dashwise dashboard. See <a href="install-your-dashboard.html">Install your dashboard</a>, or pick a done-for-you tier and we'll handle it.</p>
+<p class="meta" style="margin-top:40px">Stuck? Email <a href="mailto:dashwisesupport@gmail.com">dashwisesupport@gmail.com</a>, or pick a done-for-you tier on the <a href="index.html#services">services</a> list.</p></main>
+<footer><div class="wrap">Dashwise · Home Assistant dashboard setups · Dieppe / Greater Moncton, NB · Not affiliated with Home Assistant or Nabu Casa.</div></footer>
+<script>
+document.querySelectorAll("nav ul a").forEach(a => a.addEventListener("click", () => {
+  const t = document.getElementById("nav-toggle");
+  if (t) t.checked = false;
+}));
+</script>
+</body></html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Install your Dashwise dashboard (about 5 minutes) | Dashwise</title><link rel="stylesheet" href="styles.css"></head>
+<body><header><nav class="wrap"><a class="brand" href="index.html">Dashwise</a>
+<input type="checkbox" id="nav-toggle" class="nav-check">
+<label for="nav-toggle" class="nav-toggle" aria-label="Menu"><span></span></label>
+<ul><li><a href="index.html#gallery">Gallery</a></li><li><a href="index.html#styles">Pick a style</a></li><li><a href="index.html#install">Install</a></li><li><a href="index.html#services">Services</a></li><li><a href="index.html#plan">Build your plan</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="index.html#contact">Contact</a></li></ul></nav></header>
+<main class="wrap guide"><h1>Install your Dashwise dashboard (about 5 minutes)</h1>
+<h2>What you receive</h2>
+<ul>
+<li><code>dashboard.yaml</code>: your dashboard, already matched to your rooms and devices</li>
+<li><code>theme.yaml</code>: your chosen style (Technical Pro, Modern Glass, Cozy Home or Simple Family)</li>
+<li>This guide</li>
+</ul>
+<h2>Before you start</h2>
+<ul>
+<li>You can log in to Home Assistant as an admin.</li>
+<li>If your package lists extra cards, install <strong>HACS</strong> first (hacs.xyz) and add the listed cards. Most packages need none.</li>
+</ul>
+<h2>Step 1: Add the theme (2 minutes)</h2>
+<ol>
+<li>Install the <strong>File editor</strong> add-on (Settings &gt; Add-ons &gt; Add-on store), or use any file editor you already have.</li>
+<li>Create a folder called <code>themes</code> inside <code>/config</code> and put <code>theme.yaml</code> in it.</li>
+<li>Open <code>/config/configuration.yaml</code> and add these lines (skip if they're already there):
+<pre><code class="language-yaml">frontend:
+  themes: !include_dir_merge_named themes
+</code></pre></li>
+<li>Restart Home Assistant (Settings &gt; System &gt; Restart).</li>
+</ol>
+<h2>Step 2: Add the dashboard (2 minutes)</h2>
+<ol>
+<li>Go to <strong>Settings &gt; Dashboards &gt; Add dashboard &gt; New dashboard from scratch</strong>. Name it (e.g. "Home").</li>
+<li>Open the new dashboard, click the pencil (edit), then the three dots &gt; <strong>Raw configuration editor</strong>.</li>
+<li>Delete what's there, paste everything from <code>dashboard.yaml</code>, and click <strong>Save</strong>.</li>
+</ol>
+<h2>Step 3: Turn on your style (1 minute)</h2>
+<ol>
+<li>Click your name (bottom left) to open your profile.</li>
+<li>Under <strong>Theme</strong>, pick your Dashwise theme.</li>
+<li>On a wall tablet, repeat this on that device too.</li>
+</ol>
+<h2>Something looks off?</h2>
+<ul>
+<li>A card says "entity not available": that device's name differs on your system. Email us at dashwisesupport@gmail.com and we'll fix it in your file.</li>
+<li>A card says "custom element doesn't exist": a HACS card from your package list is missing.</li>
+</ul>
+<p class="meta" style="margin-top:40px">Stuck? Email <a href="mailto:dashwisesupport@gmail.com">dashwisesupport@gmail.com</a>, or pick a done-for-you tier on the <a href="index.html#services">services</a> list.</p></main>
+<footer><div class="wrap">Dashwise · Home Assistant dashboard setups · Dieppe / Greater Moncton, NB · Not affiliated with Home Assistant or Nabu Casa.</div></footer>
+<script>
+document.querySelectorAll("nav ul a").forEach(a => a.addEventListener("click", () => {
+  const t = document.getElementById("nav-toggle");
+  if (t) t.checked = false;
+}));
+</script>
+</body></html>
