@@ -95,16 +95,18 @@
 <p><a class="btn" id="plan-mail" href="#">Email this plan</a></p><p class="meta">Opens an email to us with your choices filled in. Add a rough device list and send it whenever you're ready.</p></div>
 <div id="devices" class="card"><h3>Based on your plan, here's what you'll need</h3><p class="meta">Only if you don't already have them. You buy hardware in your own name, and anything you already own works just as well. Full details are in our <a href="recommended-devices.html">recommended devices guide</a>.</p>
 <ul class="devlist" id="devlist"></ul>
-<p class="meta"><em>Amazon purchase links coming soon.</em></p></div>
+<p class="meta"><em>As an Amazon Associate, Dashwise earns from qualifying purchases.</em></p></div>
 </section>
 <script>
+const AMAZON_TAG = "dashwise-20";
+const amz = q => "https://www.amazon.ca/s?k=" + encodeURIComponent(q) + "&tag=" + encodeURIComponent(AMAZON_TAG);
 const DEV = {
-  ha: [["Home Assistant Green","The easiest option: plug it in and go."],
-       ["Raspberry Pi 5 kit (4 GB or 8 GB) plus a small SSD","For tinkerers on a budget."],
-       ["Mini PC (Intel N100 class, 8 GB RAM, 128 GB+ SSD)","For bigger homes with lots of devices."]],
-  tablet: [["10-inch Android tablet or iPad","Matches our 1280×800 tablet layout."],
-           ["Tablet wall mount or stand, plus a long USB-C cable","For an always-on wall or kitchen display."]],
-  solar: [["Energy monitoring clamp or smart plugs with energy readings","Feeds the Solar & EV view."]]
+  ha: [["Home Assistant Green","The easiest option: plug it in and go.","Home Assistant Green"],
+       ["Raspberry Pi 5 kit (4 GB or 8 GB) plus a small SSD","For tinkerers on a budget.","Raspberry Pi 5 kit"],
+       ["Mini PC (Intel N100 class, 8 GB RAM, 128 GB+ SSD)","For bigger homes with lots of devices.","Intel N100 mini PC 8GB"]],
+  tablet: [["10-inch Android tablet or iPad","Matches our 1280×800 tablet layout.","10 inch tablet"],
+           ["Tablet wall mount or stand, plus a long USB-C cable","For an always-on wall or kitchen display.","tablet wall mount"]],
+  solar: [["Energy monitoring clamp or smart plugs with energy readings","Feeds the Solar & EV view.","smart plug energy monitoring"]]
 };
 const val = n => (document.querySelector(`#planner [name=${n}]:checked`)||{}).value;
 document.getElementById("add-plan").addEventListener("click", () => {
@@ -123,7 +125,7 @@ document.getElementById("add-plan").addEventListener("click", () => {
   let list=[]; if (ha==="Not set up yet") list=list.concat(DEV.ha);
   if (screens!=="Phone") list=list.concat(DEV.tablet); if (solar) list=list.concat(DEV.solar);
   const ul=document.getElementById("devlist");
-  ul.innerHTML = list.length ? list.map(([n,d])=>`<li><strong>${n}</strong><br><span class="meta">${d}</span> <span class="meta">Amazon link coming soon</span></li>`).join("")
+  ul.innerHTML = list.length ? list.map(([n,d,q])=>`<li><strong>${n}</strong><br><span class="meta">${d}</span> <a class="btn ghost" rel="sponsored noopener" target="_blank" href="${amz(q)}">View on Amazon.ca</a></li>`).join("")
     : `<li class="meta">You're all set: a phone only needs the free Home Assistant Companion app.</li>`;
   document.getElementById("plan-card").classList.add("show"); document.getElementById("devices").classList.add("show");
   document.getElementById("plan-card").scrollIntoView({behavior:"smooth",block:"start"});
