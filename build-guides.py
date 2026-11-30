@@ -46,14 +46,14 @@ def autolink(m):
 NAV = '''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} | Dashwise</title>
-<meta name="description" content="Dashwise guide: remote Home Assistant dashboard setup for homes across Canada and the US. Optional in-person help in Dieppe and Moncton, NB."><link rel="stylesheet" href="styles.css"></head>
+<meta name="description" content="Dashwise guide: remote Home Assistant dashboard setup for homes across Canada and the US. Based in Dieppe, NB."><link rel="stylesheet" href="styles.css"></head>
 <body><header><nav class="wrap"><a class="brand" href="index.html">Dashwise</a>
 <input type="checkbox" id="nav-toggle" class="nav-check">
 <label for="nav-toggle" class="nav-toggle" aria-label="Menu"><span></span></label>
 <ul><li><a href="index.html#gallery">Gallery</a></li><li><a href="index.html#styles">Pick a style</a></li><li><a href="index.html#install">Install</a></li><li><a href="index.html#services">Services</a></li><li><a href="index.html#plan">Build your plan</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="index.html#contact">Contact</a></li></ul></nav></header>
 <main class="wrap guide">{body}
 <p class="meta" style="margin-top:40px">Stuck? Email <a href="mailto:dashwisesupport@gmail.com">dashwisesupport@gmail.com</a>, or pick a done-for-you tier on the <a href="index.html#services">services</a> list.</p></main>
-<footer><div class="wrap">Dashwise · Remote setups across Canada &amp; the US · in-person help in Dieppe/Moncton · Not affiliated with Home Assistant or Nabu Casa.</div></footer>
+<footer><div class="wrap">Dashwise · Remote Home Assistant dashboard setups across Canada &amp; the US · based in Dieppe, NB · Not affiliated with Home Assistant or Nabu Casa.</div></footer>
 <script>
 document.querySelectorAll("nav ul a").forEach(a => a.addEventListener("click", () => {{
   const t = document.getElementById("nav-toggle");
