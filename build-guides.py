@@ -70,7 +70,22 @@ for md, html in pages.items():
     text = dedent_fences(text)
     if md == "recommended-devices.md":
         AMZ = "https://www.amazon.ca/s?k={}&tag=dashwise-20"
-        text = re.sub(r"\*\*(.+?)\*\*(.*?)\[AFFILIATE LINK\]", lambda m: f"**{m[1]}**{m[2]}[View on Amazon.ca]({AMZ.format(urllib.parse.quote_plus(re.sub(r'[(,:].*','',m[1]).strip()))})", text)
+        AMZ_SPECIFIC = {
+            "Home Assistant Green": "https://www.amazon.ca/dp/B0CXVKSG19?tag=dashwise-20",
+            "CanaKit Raspberry Pi 5 8GB Starter Kit PRO": "https://www.amazon.ca/dp/B0CRSNCJ6Y?tag=dashwise-20",
+            "iPad or Android tablet": "https://www.amazon.ca/Best-Sellers-Computer-Tablets/zgbs/electronics/2690953011?tag=dashwise-20",
+        }
+        # Label overrides — applied here so guides/ stays untouched.
+        text = text.replace(
+            "**Raspberry Pi 5 kit (4 GB or 8 GB, case, official power supply)**",
+            "**CanaKit Raspberry Pi 5 8GB Starter Kit PRO**",
+        )
+        text = text.replace("**Wall or kitchen tablet**", "**iPad or Android tablet**")
+        def amz_href(label):
+            if label in AMZ_SPECIFIC:
+                return AMZ_SPECIFIC[label]
+            return AMZ.format(urllib.parse.quote_plus(re.sub(r"[(,:].*", "", label).strip()))
+        text = re.sub(r"\*\*(.+?)\*\*(.*?)\[AFFILIATE LINK\]", lambda m: f"**{m[1]}**{m[2]}[View on Amazon.ca]({amz_href(m[1])})", text)
         text = re.sub(r"^- ([^*\n]+?)\. \[AFFILIATE LINK\]", lambda m: f"- {m[1]}. [View on Amazon.ca]({AMZ.format(urllib.parse.quote_plus(m[1].split(' or ')[0]))})", text, flags=re.M)
         text = text.replace("# Recommended devices (draft)", "# Recommended devices") + "\n\n*As an Amazon Associate, Dashwise earns from qualifying purchases.*"
     body = markdown.markdown(text, extensions=["tables", "fenced_code"])
